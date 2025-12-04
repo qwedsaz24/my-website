@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yiwu Management System</title>
+    <!-- 引入Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- 引入Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 自定义样式 -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">义乌管理系统</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#dashboard">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#products">产品管理</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#orders">订单管理</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#customers">客户管理</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#reports">数据报表</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fa fa-user-circle-o"></i> 用户
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#profile">个人资料</a></li>
+                            <li><a class="dropdown-item" href="#settings">系统设置</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#login" onclick="logout()">退出登录</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容区域 -->
+    <main class="container-fluid mt-4">
+        <!-- 首页仪表盘 -->
+        <section id="dashboard" class="content-section">
+            <div class="row mb-4">
+                <div class="col-lg-12">
+                    <h2><i class="fa fa-dashboard"></i> 仪表盘</h2>
+                    <p class="text-muted">欢迎使用义乌管理系统，这里是系统的主要控制面板。</p>
+                </div>
+            </div>
+
+            <!-- 统计卡片 -->
+            <div class="row mb-4">
+                <div class="col-md-3">
+                    <div class="card text-white bg-primary mb-3">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-3">
+                                    <i class="fa fa-cubes fa-3x"></i>
+                                </div>
+                                <div class="col-9 text-right">
+                                    <h5 class="card-title">产品总数</h5>
+                                    <h3 id="totalProducts">1,245</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <a href="#products" class="text-white text-decoration-none">
+                                <span class="float-left">查看详情</span>
+                                <span class="float-right"><i class="fa fa-arrow-circle-right"></i></span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-white bg-success mb-3">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-3">
+                                    <i class="fa fa-shopping-cart fa-3x"></i>
+                                </div>
+                                <div class="col-9 text-right">
+                                    <h5 class="card-title">今日订单</h5>
+                                    <h3 id="todayOrders">42</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <a href="#orders" class="text-white text-decoration-none">
+                                <span class="float-left">查看详情</span>
+                                <span class="float-right"><i class="fa fa-arrow-circle-right"></i></span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-white bg-warning mb-3">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-3">
+                                    <i class="fa fa-users fa-3x"></i>
+                                </div>
+                                <div class="col-9 text-right">
+                                    <h5 class="card-title">客户总数</h5>
+                                    <h3 id="totalCustomers">892</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <a href="#customers" class="text-white text-decoration-none">
+                                <span class="float-left">查看详情</span>
+                                <span class="float-right"><i class="fa fa-arrow-circle-right"></i></span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-white bg-danger mb-3">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-3">
+                                    <i class="fa fa-line-chart fa-3x"></i>
+                                </div>
+                                <div class="col-9 text-right">
+                                    <h5 class="card-title">本月销售额</h5>
+                                    <h3 id="monthSales">¥128,450</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <a href="#reports" class="text-white text-decoration-none">
+                                <span class="float-left">查看详情</span>
+                                <span class="float-right"><i class="fa fa-arrow-circle-right"></i></span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 图表和数据 -->
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title">销售趋势</h5>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="salesChart" height="250"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title">最近订单</h5>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-group" id="recentOrders">
+                                <!-- 最近订单列表将通过JavaScript动态生成 -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 产品管理 -->
+        <section id="products" class="content-section d-none">
+            <div class="row mb-4">
+                <div class="col-lg-12">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h2><i class="fa fa-cubes"></i> 产品管理</h2>
+                        <button class="btn btn-primary" onclick="openAddProductModal()">
+                            <i class="fa fa-plus"></i> 添加产品
+                        </button>
+                    </div>
+                    <p class="text-muted">管理系统中的所有产品信息</p>
+                </div>
+            </div>
+
+            <!-- 产品搜索和筛选 -->
+            <div class="row mb-4">
+                <div class="col-lg-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <form class="row g-3">
+                                <div class="col-md-4">
+                                    <input type="text" class="form-control" placeholder="搜索产品名称">
+                                </div>
+                                <div class="col-md-3">
+                                    <select class="form-select">
+                                        <option selected>所有分类</option>
+                                        <option value="1">电子产品</option>
+                                        <option value="2">家居用品</option>
+                                        <option value="3">服装服饰</option>
+                                        <option value="4">办公用品</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <select class="form-select">
+                                        <option selected>所有状态</option>
+                                        <option value="1">在售</option>
+                                        <option value="2">下架</option>
+                                        <option value="3">缺货</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-2">
+                                    <button type="button" class="btn btn-primary w-100">
+                                        <i class="fa fa-search"></i> 搜索
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 产品列表 -->
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-hover">
+                                    <thead class="thead-dark">
+                                        <tr>
+                                            <th>产品ID</th>
+                                            <th>产品名称</th>
+                                            <th>分类</th>
+                                            <th>价格</th>
+                                            <th>库存</th>
+                                            <th>状态</th>
+                                            <th>操作</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="productsTable">
+                                        <!-- 产品列表将通过JavaScript动态生成 -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <div class="d-flex justify-content-between">
+                                <span>显示 1 到 10 条，共 1,245 条记录</span>
+                                <nav aria-label="Page navigation">
+                                    <ul class="pagination">
+                                        <li class="page-item disabled"><a class="page-link" href="#">上一页</a></li>
+                                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                                        <li class="page-item"><a class="page-link" href="#">下一页</a></li>
+                                    </ul>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 订单管理 -->
+        <section id="orders" class="content-section d-none">
+            <div class="row mb-4">
+                <div class="col-lg-12">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h2><i class="fa fa-shopping-cart"></i> 订单管理</h2>
+                        <button class="btn btn-primary" onclick="openAddOrderModal()">
+                            <i class="fa fa-plus"></i> 添加订单
+                        </button>
+                    </div>
+                    <p class="text-muted">管理系统中的所有订单信息</p>
+                </div>
+            </div>
+
+            <!-- 订单列表 -->
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-hover">
+                                    <thead class="thead-dark">
+                                        <tr>
+                                            <th>订单ID</th>
+                                            <th>客户名称</th>
+                                            <th>订单日期</th>
+                                            <th>总金额</th>
+                                            <th>状态</th>
+                                            <th>操作</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="ordersTable">
+                                        <!-- 订单列表将通过JavaScript动态生成 -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <div class="d-flex justify-content-between">
+                                <span>显示 1 到 10 条，共 3,421 条记录</span>
+                                <nav aria-label="Page navigation">
+                                    <ul class="pagination">
+                                        <li class="page-item disabled"><a class="page-link" href="#">上一页</a></li>
+                                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                                        <li class="page-item"><a class="page-link" href="#">下一页</a></li>
+                                    </ul>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 客户管理 -->
+        <section id="customers" class="content-section d-none">
+            <div class="row mb-4">
+                <div class="col-lg-12">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h2><i class="fa fa-users"></i> 客户管理</h2>
+                        <button class="btn btn-primary" onclick="openAddCustomerModal()">
+                            <i class="fa fa-plus"></i> 添加客户
+                        </button>
+                    </div>
+                    <p class="text-muted">管理系统中的所有客户信息</p>
+                </div>
+            </div>
+
+            <!-- 客户列表 -->
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-hover">
+                                    <thead class="thead-dark">
+                                        <tr>
+                                            <th>客户ID</th>
+                                            <th>客户名称</th>
+                                            <th>联系人</th>
+                                            <th>电话</th>
+                                            <th>邮箱</th>
+                                            <th>地址</th>
+                                            <th>操作</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="customersTable">
+                                        <!-- 客户列表将通过JavaScript动态生成 -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <div class="d-flex justify-content-between">
+                                <span>显示 1 到 10 条，共 892 条记录</span>
+                                <nav aria-label="Page navigation">
+                                    <ul class="pagination">
+                                        <li class="page-item disabled"><a class="page-link" href="#">上一页</a></li>
+                                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                                        <li class="page-item"><a class="page-link" href="#">下一页</a></li>
+                                    </ul>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 数据报表 -->
+        <section id="reports" class="content-section d-none">
+            <div class="row mb-4">
+                <div class="col-lg-12">
+                    <h2><i class="fa fa-line-chart"></i> 数据报表</h2>
+                    <p class="text-muted">查看系统的各种数据报表和统计信息</p>
+                </div>
+            </div>
+
+            <!-- 报表选择 -->
+            <div class="row mb-4">
+                <div class="col-lg-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <form class="row g-3">
+                                <div class="col-md-3">
+                                    <select class="form-select">
+                                        <option selected>销售报表</option>
+                                        <option value="1">库存报表</option>
+                                        <option value="2">客户报表</option>
+                                        <option value="3">产品报表</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <select class="form-select">
+                                        <option selected>最近30天</option>
+                                        <option value="1">最近7天</option>
+                                        <option value="2">最近90天</option>
+                                        <option value="3">今年</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <select class="form-select">
+                                        <option selected>所有产品</option>
+                                        <option value="1">电子产品</option>
+                                        <option value="2">家居用品</option>
+                                        <option value="3">服装服饰</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <button type="button" class="btn btn-primary w-100">
+                                        <i class="fa fa-search"></i> 生成报表
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 报表内容 -->
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title">销售报表</h5>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="reportChart" height="300"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white mt-5 py-4">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <p>&copy; 2024 Yiwu Management System. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 模态框 -->
+    <!-- 添加产品模态框 -->
+    <div class="modal fade" id="addProductModal" tabindex="-1" aria-labelledby="addProductModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addProductModalLabel">添加产品</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addProductForm">
+                        <div class="mb-3">
+                            <label for="productName" class="form-label">产品名称</label>
+                            <input type="text" class="form-control" id="productName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="productCategory" class="form-label">分类</label>
+                            <select class="form-select" id="productCategory" required>
+                                <option selected>请选择分类</option>
+                                <option value="电子产品">电子产品</option>
+                                <option value="家居用品">家居用品</option>
+                                <option value="服装服饰">服装服饰</option>
+                                <option value="办公用品">办公用品</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="productPrice" class="form-label">价格</label>
+                            <input type="number" class="form-control" id="productPrice" step="0.01" min="0" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="productStock" class="form-label">库存</label>
+                            <input type="number" class="form-control" id="productStock" min="0" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="productStatus" class="form-label">状态</label>
+                            <select class="form-select" id="productStatus" required>
+                                <option value="在售">在售</option>
+                                <option value="下架">下架</option>
+                                <option value="缺货">缺货</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="addProduct()">保存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 引入JavaScript库 -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- 自定义JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
